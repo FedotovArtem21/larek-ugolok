@@ -1,0 +1,39 @@
+@model Larek.Pages.IndexModel
+@using static Larek.Pages.IndexModel
+@{
+    var game = Model.Game;
+    var designs = Campaign.For(game.Stage, Model.Shop.Id);
+    var boosts = new[]
+    {
+        (Action: "boostSales", Title: "Доход +3%", Level: game.SalesBoost, Price: game.SalesBoostPrice, Effect: "Доход с продаж", Bonus: $"{game.SalesBoost * Game.BoostStep}%"),
+        (Action: "boostSupply", Title: "Цена −3%", Level: game.SupplyBoost, Price: game.SupplyBoostPrice, Effect: "Автопоставка", Bonus: $"−{game.SupplyBoost * Game.BoostStep}%"),
+        (Action: "boostAds", Title: $"+{game.NextAdvertisingBonus} чел. за смену", Level: game.AdvertisingLevel, Price: game.AdvertisingPrice, Effect: "Реклама", Bonus: $"+{game.AdvertisingBuyers} за смену")
+    };
+}
+<section class="boosts" aria-label="Прокачка предприятия">
+    @foreach (var boost in boosts)
+    {
+        <article class="boost-card @boost.Action">
+            <h2>@boost.Effect <strong>@boost.Bonus</strong></h2>
+            <small>@(boost.Action switch {
+                "boostAds" => boost.Level < designs.Count ? "Далее • " + designs[boost.Level].Name : "Все объекты установлены",
+                "boostSupply" => "Скидка на закупку",
+                _ => "Выручка от клиентов"
+            })</small>
+            <label class="boost-level">
+                Уровень @boost.Level из @Game.MaxBoostLevel
+                <progress aria-label="@boost.Effect" value="@boost.Level" max="@Game.MaxBoostLevel"></progress>
+            </label>
+            @if (boost.Level < Game.MaxBoostLevel)
+            {
+                <form method="post">
+                    <input type="hidden" name="shopId" value="@Model.Shop.Id">
+                    <button class="secondary" name="action" value="@boost.Action" data-minimum-cash="@boost.Price"
+                            disabled="@(game.Cash < boost.Price)">@boost.Title · @Money(boost.Price)</button>
+                </form>
+            }
+            else
+            { <p>Максимальный уровень</p> }
+        </article>
+    }
+</section>

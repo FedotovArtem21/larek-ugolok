@@ -1,0 +1,135 @@
+@model Larek.Pages.IndexModel
+@using static Larek.Pages.IndexModel
+@using System.Globalization
+@{
+    var game = Model.Game;
+    var shop = Model.Shop;
+    var recent = game.Days.LastOrDefault(x => x.Shop == shop.Id);
+    var update = Model.IdleUpdate;
+    double? remaining = RemainingSeconds(game);
+    bool blocked = game.ShortageLocks.Count > 0;
+    string stageName = game.StageName;
+    string[] stages = ["Ларёк", "Магазин", "Сеть"];
+}
+<div id="idle-world" class="world stage-@game.Stage @(remaining is not null ? "running" : "")">
+    <div class="game-grid">
+        <section class="street-box" aria-label="Игровая улица">
+            <div class="street-head">
+                <span class="game-chip day-chip">☀ День <b data-idle-day>@game.Day</b> <span class="stage-chip">@stageName</span></span>
+                <span class="ad-count">Реклама <b>@game.AdvertisingLevel / @Game.MaxBoostLevel</b></span>
+            </div>
+            <div class="city-view">
+                <partial name="_StreetBuildings" model="Model" />
+                <span class="sale-pop" id="sale-pop" aria-hidden="true">+@Money(game.LastShiftRevenue)</span>
+            </div>
+            @if(game.Stage == 2)
+            {
+                <nav class="districts" aria-label="Выбрать точку">
+                    @foreach(var location in game.Shops)
+                    {
+                        <a class="@(shop.Id == location.Id ? "active" : "")" asp-route-shopId="@location.Id">@location.Name</a>
+                    }
+                </nav>
+            }
+            <div class="shift">
+                <div class="shift-status">
+                    <div class="shift-label"><span id="idle-timer-label">@(blocked ? "Пополни полки" : remaining is null ? "Лавка закрыта" : "До конца смены")</span>
+                        <strong id="idle-countdown">@(remaining is null ? "—" : $"{Math.Ceiling(remaining.Value)} с")</strong></div>
+                    <progress id="idle-progress" aria-label="До конца текущей смены" max="@Game.SecondsPerDay"
+                              value="@(remaining is null ? "0" : (Game.SecondsPerDay - remaining.Value).ToString(CultureInfo.InvariantCulture))"></progress>
+                </div>
+                <form method="post">
+                    <input type="hidden" name="shopId" value="@shop.Id">
+                    <button id="idle-toggle" class="@(remaining is null ? "primary" : "quiet")" name="action" value="@(remaining is null ? "idleStart" : "idlePause")" disabled="@blocked">
+                        @(remaining is null ? "▶ Открыть смену" : "Ⅱ Пауза")
+                    </button>
+                </form>
+            </div>
+            <p class="street-report" id="idle-last-day">
+                @(recent is null ? "Каждые 15 секунд проходит смена. Покупатели приходят сами." : $"Смена {recent.Day} · покупателей {recent.Served} из {recent.Buyers} · не хватило {recent.MissingUnits} шт.")
+            </p>
+            <p class="street-report shift-earned" id="shift-earned" hidden="@(game.Day == 1)">Выручка за последнюю смену <strong id="shift-earnings">+@Money(game.LastShiftRevenue)</strong></p>
+            <p class="idle-report" id="idle-report" role="status" hidden="@(update is null)">
+                @if (update is not null)
+                {
+                    <text>Смен: @update.Days · покупателей: @update.Customers · выручка: +@Money(update.Revenue) · закупки: @Money(-update.SupplyCost).</text>
+                    @if (update.SkippedDays > 0) { <text> Учтены первые @Game.MaxIdleDays смен отсутствия.</text> }
+                }
+            </p>
+            <partial name="_Boosts" model="Model" />
+        </section>
+
+        <div class="game-aside">
+            <section class="arcade-card quest">
+                <span class="quest-icon" aria-hidden="true">⚑</span>
+                <h2>@(game.Stage == 0 ? "Открыть магазин" : game.Stage == 1 ? "Открыть вторую точку" : "Твоя торговая сеть")</h2>
+                <ol class="level-road" aria-label="Этапы развития">
+                    @for (int index = 0; index < stages.Length; index++)
+                    { <li class="@(index <= game.Stage ? "reached" : "")">@stages[index]</li> }
+                </ol>
+                @if (game.Stage < 2)
+                {
+                    <div class="goal-caption">Нужно в общей кассе</div><p class="goal-label"><strong id="idle-goal-cash">@Money(game.Cash)</strong><span>из @Money(game.ExpansionCashRequired)</span></p>
+                    <progress id="idle-goal" aria-label="Касса для расширения" value="@Math.Min(game.Cash, game.ExpansionCashRequired).ToString(CultureInfo.InvariantCulture)" max="@game.ExpansionCashRequired"></progress>
+                    <p id="expansion-shortfall" hidden="@(game.ExpansionCashShortfall == 0)">Не хватает <strong id="expansion-shortfall-value">@Money(game.ExpansionCashShortfall)</strong>.</p>
+                    <p>Открыто товаров @game.OpenProducts из @game.RequiredProducts для расширения.</p>
+                    @if (game.OpenProducts < game.RequiredProducts)
+                    {
+                        <p>Осталось открыть <strong>@string.Join(", ", Game.Catalog.Skip(game.OpenProducts).Take(game.RequiredProducts - game.OpenProducts).Select(product => product.Name))</strong>.</p>
+                        <a class="report-link" href="#assortment">Расширить ассортимент</a>
+                    }
+                    <p>@(game.Stage == 0 ? "В магазин будет приходить больше покупателей." : "Новая точка «У вокзала» получит свои полки.")</p>
+                    @if (game.NewShopStockReserve > 0) { <p>В цену на шкале включён резерв @Money(game.NewShopStockReserve). Это первая закупка по @Game.NewShopStarterStock шт. каждого товара для точки «У вокзала».</p> }
+                    <form method="post">
+                        <input type="hidden" name="shopId" value="@shop.Id">
+                        <button class="primary" id="idle-upgrade" name="action" value="upgrade" disabled="@(!game.CanUpgrade)">@(game.Stage == 0 ? "Построить магазин" : "Открыть сеть") · @Money(game.UpgradeCost)</button>
+                    </form>
+                }
+                else
+                {
+                    var second = game.Shops[1];
+                    var missing = string.Join(", ", game.MissingProducts(second).Select(product => product.Name));
+                    <div id="second-shop-stock" hidden="@(missing.Length == 0)">
+                        <p>Для смены на точке «У вокзала» закупи минимум по 1 шт. каждого недостающего товара. <strong id="second-shop-needed">@missing</strong>.</p>
+                        <a class="report-link" asp-route-shopId="@second.Id" asp-route-viewName="overview" asp-fragment="shelf">К полкам второй точки</a>
+                    </div>
+                    <p id="network-stock-ready" hidden="@(missing.Length > 0)">Выбери точку вверху, чтобы управлять её запасами и поставками.</p>
+                }
+            </section>
+            <section class="arcade-card restock">
+                <span class="quest-icon" aria-hidden="true">↻</span>
+                <h2>Автопоставка</h2>
+                @if (game.AutoSupplyUnlocked)
+                {
+                    <p>@shop.Rules.Count из @game.OpenProducts открытых товаров с автозаказом.</p>
+                    @if (shop.Rules.Count < game.OpenProducts)
+                    {
+                        <form method="post">
+                            <input type="hidden" name="shopId" value="@shop.Id">
+                            <button class="secondary" name="action" value="starterRules">Включить автопоставки</button>
+                        </form>
+                    }
+                    <a asp-route-viewName="automation" asp-route-shopId="@shop.Id">Настроить поставки →</a>
+                }
+                else { <partial name="_SupplyAccess" model="Model" /> }
+            </section>
+        </div>
+    </div>
+
+    <partial name="_Shelves" model="Model" />
+    <partial name="_Assortment" model="Model" />
+    <partial name="_Payout" model="Model" />
+    <div class="game-extras">
+        <details class="arcade-card">
+            <summary>Ускорить игру</summary>
+            <p>Проведи несколько смен сразу.</p>
+            <form method="post" class="inline">
+                <input type="hidden" name="shopId" value="@shop.Id">
+                <select name="days" aria-label="Количество смен">
+                    <option value="1">1 смена</option><option value="7">7 смен</option><option value="30">30 смен</option>
+                </select>
+                <button class="secondary" name="action" value="simulate" disabled="@blocked">Промотать</button>
+            </form>
+        </details>
+    </div>
+</div>

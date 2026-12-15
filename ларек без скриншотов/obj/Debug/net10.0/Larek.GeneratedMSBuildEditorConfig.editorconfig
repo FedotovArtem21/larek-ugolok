@@ -1,0 +1,76 @@
+is_global = true
+build_property.TargetFramework = net10.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v10.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EntryPointFilePath = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = Larek
+build_property.RootNamespace = Larek
+build_property.ProjectDir = C:\Users\nee20\Desktop\Larek\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 10.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\nee20\Desktop\Larek
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 10.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/nee20/Desktop/Larek/Pages/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nee20/Desktop/Larek/Pages/_Assortment.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0Fzc29ydG1lbnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nee20/Desktop/Larek/Pages/_Boosts.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0Jvb3N0cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nee20/Desktop/Larek/Pages/_Campaign.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0NhbXBhaWduLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nee20/Desktop/Larek/Pages/_GameWorld.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0dhbWVXb3JsZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nee20/Desktop/Larek/Pages/_InventoryReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0ludmVudG9yeVJlcG9ydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nee20/Desktop/Larek/Pages/_Payout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1BheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nee20/Desktop/Larek/Pages/_Settings.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1NldHRpbmdzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nee20/Desktop/Larek/Pages/_Shelves.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1NoZWx2ZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nee20/Desktop/Larek/Pages/_StreetBuildings.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1N0cmVldEJ1aWxkaW5ncy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nee20/Desktop/Larek/Pages/_Supply.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1N1cHBseS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nee20/Desktop/Larek/Pages/_SupplyAccess.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1N1cHBseUFjY2Vzcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/nee20/Desktop/Larek/Pages/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 

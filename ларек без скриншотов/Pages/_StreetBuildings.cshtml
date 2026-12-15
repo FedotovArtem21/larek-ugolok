@@ -1,0 +1,169 @@
+@model Larek.Pages.IndexModel
+@{
+    bool kiosk = Model.Game.Stage == 0;
+    bool rail = Model.Shop.Id == 2;
+    string accent = rail ? "#5347a4" : kiosk ? "#e65b47" : "#128578";
+    string dark = rail ? "#292855" : kiosk ? "#943f38" : "#185058";
+    int left = kiosk ? 312 : 240;
+    int width = 1000 - 2 * left;
+    var products = Game.Catalog.Take(Model.Game.OpenProducts).ToArray();
+}
+<svg class="panorama" font-family="Segoe UI, Arial, sans-serif" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="@Model.Shop.Name · @Model.Game.StageName · реклама @Model.Game.AdvertisingLevel из 10">
+<defs>
+    <linearGradient id="sky" x2="0" y2="1">
+        <stop stop-color="@(rail ? "#615aa8" : kiosk ? "#74ccee" : "#fdac87")"/>
+        <stop offset="1" stop-color="@(rail ? "#ffa391" : "#fff3c8")"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".35" y2="1"><stop stop-color="#203a53"/><stop offset="1" stop-color="#529495"/></linearGradient>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#fff5ce"/><stop offset="1" stop-color="#f8b773"/></linearGradient>
+    <pattern id="windows" width="32" height="42" patternUnits="userSpaceOnUse"><rect width="14" height="23" rx="4" fill="#fff5cb" opacity=".55"/></pattern>
+    <g id="tree">
+        <ellipse rx="52" ry="9" fill="#414667" opacity=".2"/>
+        <path d="M-58 -84 Q-60 -170 0 -188 Q54 -196 62 -87 C72 -4 -68 -8 -58 -84" fill="#217974"/>
+        <ellipse cx="-15" cy="-121" rx="43" ry="65" fill="#58b782"/>
+        <path d="M0 0 V-135 M0 -54 L33 -95 M0 -77 L-29 -112" stroke="#58465a" stroke-width="10" stroke-linecap="round" fill="none"/>
+    </g>
+    <g id="pot"><path d="M0 0Q-48 -24 -36 -52Q-11 -52 0 -20Q-11 -76 7 -78Q24 -74 12 -23Q32 -59 44 -42Q45 -18 0 0" fill="#298e69"/><path d="M-30 -15H30L22 22H-22Z" fill="#d36a49"/><rect x="-34" y="-20" width="68" height="11" rx="5" fill="#ffaf69"/></g>
+    <g id="cup"><path d="M12 -9Q34 -14 25 0Q21 5 13 5" stroke="#fff3cd" stroke-width="5" fill="none"/><path d="M-19 -15H18Q18 14 0 14Q-19 14 -19 -15" fill="#fff3cd"/><path d="M-20 15H20M0 -21Q-7 -26 0 -32" stroke="#fff3cd" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+</defs>
+<rect width="1000" height="500" fill="url(#sky)"/>
+<circle cx="829" cy="111" r="79" fill="#fff4b8" opacity=".28"/><circle cx="829" cy="111" r="54" fill="#fff5bd"/>
+<g fill="#fff" opacity=".66"><path d="M95 130q7 -30 42 -27q23 -67 84 -13q40 -12 54 40Z"/><path d="M630 85q21 -30 39 -19q26 -42 56 1q26 -7 33 18Z"/></g>
+<path d="M0 240Q180 123 413 250T1000 200V380H0" fill="#7899a9" opacity=".5"/>
+@for(int i=0;i<13;i++)
+{
+    int y = 152 + (i*47)%103;
+    <g transform="translate(@(i*84 - 32) @y)"><rect width="90" height="214" rx="9" fill="@(rail ? "#545481" : i%2==0 ? "#9abac3" : "#8fa9bb")"/><rect x="9" y="12" width="76" height="168" fill="url(#windows)"/></g>
+}
+@if(rail)
+{
+    <g stroke="#414268" stroke-width="5"><path d="M0 199H1000M122 180V334M867 180V334"/>
+    <rect x="-25" y="241" width="1050" height="94" rx="39" fill="#ffedc8"/>
+    <path d="M0 313H1000" stroke="#ed6358" stroke-width="13"/></g>
+    @for(int j=0;j<20;j++){ <rect x="@(j*52)" y="255" width="42" height="34" rx="8" fill="#384160"/> }
+}
+else
+{
+    <path d="M0 308Q80 258 150 309Q224 274 320 316H695Q791 268 860 306Q946 264 1000 293V365H0" fill="#5aa97c"/>
+}
+<path d="M0 343H1000V500H0" fill="@(rail ? "#c39a9e" : "#efd0a4")"/>
+<path d="M0 402H1000M0 451H1000M200 343L60 451M390 343L340 451M610 343L660 451M800 343L940 451" stroke="#745574" stroke-opacity=".15" stroke-width="3"/>
+<path d="M0 459H1000V500H0" fill="#505475"/><path d="M0 483H1000" stroke="#fff2db" opacity=".65" stroke-width="5" stroke-dasharray="53 47"/>
+<use href="#tree" transform="translate(38 357) scale(.93)"/><use href="#tree" transform="translate(963 361) scale(1.13)"/>
+@if(!rail){ <use href="#tree" transform="translate(205 359) scale(1.22)"/><use href="#tree" transform="translate(805 350) scale(.88)"/> }
+<ellipse cx="507" cy="390" rx="@(width/2+68)" ry="24" fill="#513357" opacity=".22"/>
+@if(rail)
+{
+    <path d="M235 178L500 56L765 178Z" fill="@dark"/><path d="M251 174L500 67L749 174" fill="none" stroke="#d3c5fc" stroke-width="10"/>
+    <circle cx="500" cy="114" r="37" fill="#fff5d5" stroke="#faac56" stroke-width="6"/><path d="M500 89V114L518 120" fill="none" stroke="@dark" stroke-linecap="round" stroke-width="6"/>
+}
+else if(!kiosk)
+{
+    <rect x="264" y="95" width="472" height="112" rx="30" fill="#fff0cf"/>
+    @for(int i=0;i<7;i++){ <rect x="@(284+i*63)" y="108" width="52" height="69" rx="20" fill="url(#glass)"/> }
+}
+<rect x="@left" y="162" width="@width" height="230" rx="16" fill="url(#wall)"/>
+<rect x="@left" y="370" width="@width" height="23" rx="7" fill="@dark"/>
+<rect x="@(left-10)" y="151" width="@(width+20)" height="76" rx="19" fill="@dark"/>
+<rect x="@(left-10)" y="144" width="@(width+20)" height="68" rx="19" fill="@accent"/>
+<g fill="#fff8d8" text-anchor="middle" font-weight="900" font-size="39" letter-spacing="5">
+    <text x="500" y="192">@(rail ? "У ВОКЗАЛА" : kiosk ? "ЛАРЁК" : "УГОЛОК")</text>
+    <use href="#cup" transform="translate(@(left+48) 183) scale(.79)"/>
+    <path d="M@(1000-left-49) 159l6 14 14 6-14 6-6 14-6-14-14-6 14-6Z"/>
+</g>
+<rect x="@(left+19)" y="236" width="@(width-38)" height="110" rx="10" fill="url(#glass)" stroke="@dark" stroke-width="8"/>
+<path d="M@(left+41) 334l56 -88h32l-56 88Z" fill="white" opacity=".14"/>
+@if(!kiosk)
+{
+    <rect x="440" y="243" width="120" height="150" fill="@dark"/>
+    <rect x="451" y="250" width="98" height="133" rx="6" fill="url(#glass)"/>
+    <path d="M473 355L541 254H515L459 339Z" fill="white" opacity=".18"/>
+    <rect x="531" y="309" width="8" height="31" rx="4" fill="#ffc76b"/>
+}
+@for(int i=0;i<products.Length;i++)
+{
+    int half = (products.Length+1)/2;
+    int x = kiosk ? 500+(2*i-products.Length+1)*36 : i<half ? 350+(2*i-half+1)*27 : 650+(2*(i-half)-products.Length+half+1)*27;
+        <g transform="translate(@x 312)" data-display-x="@x">
+        <g id="item-@products[i].Id">
+        <title>@products[i].Name</title>
+        @switch(products[i].Id)
+        {
+            case 0:
+                <use href="#cup" y="4"/>
+                break;
+            case 1:
+                <path d="M3 -12L7 -28H18" stroke="#fef3bc" stroke-width="4" fill="none"/>
+                <path d="M-16 -15H16L11 19H-11Z" fill="#ff6850"/><rect x="-18" y="-19" width="36" height="6" rx="3" fill="white"/><circle r="7" fill="#ffdb6e"/>
+                break;
+            case 2:
+                <path d="M-21 17Q-30 -19 0 -18Q30 -19 21 17L10 6H-10Z" fill="#ffbc5f"/>
+                <path d="M-12 -14L-7 6M12 -14L7 6" stroke="#e48539" stroke-width="4"/>
+                break;
+            case 3:
+                <circle r="19" fill="#ffbd67"/><path d="M-10 -7h5M4 -10h6M-3 2h6M-11 10h6M7 8h6" stroke="#884836" stroke-width="6"/>
+                break;
+            case 4:
+                <path d="M0 -9Q-25 -22 -17 6Q-10 23 0 17Q10 23 17 6Q25 -22 0 -9" fill="#ff6052"/>
+                <path d="M0 -9Q1 -24 17 -22Q15 -11 0 -9" fill="#91df6c"/>
+                break;
+            default:
+                <path d="M-17 -19Q-10 6 22 5Q-13 37 -21 -16Z" fill="#ffdc58"/>
+                break;
+        }
+        </g>
+    </g>
+}
+@foreach(int x in new[]{left+49,951-left})
+{
+    <path d="M@x 240v32" stroke="#fef2be" stroke-width="3"/><circle cx="@x" cy="274" r="9" fill="#ffefac"/><circle cx="@x" cy="274" r="19" fill="#ffe78f" opacity=".18"/>
+}
+@if(kiosk){ <rect x="299" y="338" width="402" height="15" rx="7" fill="@dark"/> }
+@for(int i=0;i<12;i++)
+{
+    int stripe=(width+32)/12;
+    <g transform="translate(@(left-16+i*stripe) 209)" fill="@(i%2==0 ? "#fff0bd" : accent)">
+        <path d="M0 0h@(stripe+1)v34q-@((stripe+1)/2) 23 @(0-stripe-1) 0Z"/>
+        <rect width="@(stripe+1)" height="29" fill="white" opacity=".17"/>
+    </g>
+}
+<use href="#pot" transform="translate(@(left+9) 377) scale(.76)"/><use href="#pot" transform="translate(@(991-left) 377) scale(.76)"/>
+<partial name="_Campaign" model="Model"/>
+<g id="pedestrians" data-purchases="@string.Join(",",Model.Game.PreviewPurchases(Model.Shop.Id))" aria-hidden="true">
+@for(int i=0;i<3;i++)
+{
+    string coat = new[] { "#f26452", "#31bfae", "#9674e5" }[i];
+    string skin = new[] { "#ffd0a1", "#c88562", "#ffba88" }[i];
+    <g class="customer" transform="translate(@(238+255*i) 436)" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse rx="25" ry="5" fill="#352644" opacity=".21"/>
+        <path class="far-arm" d="M7 -60L13 -33" stroke="@skin" stroke-width="9" fill="none"/>
+        @for(int j=0;j<2;j++)
+        {
+            <g class="leg">
+                <path d="M0 -36L@(j==0?-9:9) -6" fill="none" stroke="@(j==0?"#272c4b":"#414669")" stroke-width="11"/>
+                <path d="M0 0h8" stroke="#fff1d2" stroke-width="7" transform="translate(@(j==0?-9:9) -4)"/>
+            </g>
+        }
+        <g class="torso">
+            <rect x="-16" y="-73" width="32" height="43" rx="13" fill="@coat"/>
+            <path d="M-14 -39H14" stroke="#fff" opacity=".35" stroke-width="4"/>
+            <g class="face">
+                <circle cy="-84" r="18" fill="@skin"/>
+                <path d="M-16 -75C-34 -107 14 -115 19 -93Q11 -87 -6 -90L-10 -74" fill="#392f43"/>
+                @if(i==1){ <path d="M-20 -92Q-17 -116 11 -104L18 -94L26 -91Z" fill="#ffc956"/> }
+                @if(i==2){ <circle cx="-18" cy="-99" r="11" fill="#392f43"/> }
+                <circle cx="11" cy="-84" r="2" fill="#28223c"/>
+                <path d="M9 -76q3 3 6 0" fill="none" stroke="#924940" stroke-width="2"/>
+            </g>
+        </g>
+        <use class="purchase" visibility="hidden"/>
+        <path class="arm" d="M-6 -60L-7 -32" stroke="@skin" stroke-width="9" fill="none"/>
+        <path class="sleeve" d="M-6 -60L-7 -51" stroke="@coat" stroke-width="13"/>
+        <g class="shine" visibility="hidden" fill="#fff7a1" stroke="#ffae35" stroke-width="1">
+            <path d="M0 -13L4 -4L12 0L4 4L0 13L-4 4L-12 0L-4 -4Z"/>
+            <path d="M17 7l3 6 6 3-6 3-3 6-3-6-6-3 6-3Z"/>
+        </g>
+    </g>
+}
+</g>
+</svg>

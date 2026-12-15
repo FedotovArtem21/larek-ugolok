@@ -1,0 +1,97 @@
+.street-head { align-items:start }
+.stage-chip { display:inline-block; margin-left:6px; padding-left:7px; border-left:1px solid #a68aac; color:#f3d9a8 }
+.top { position:sticky; top:0; z-index:12; padding:8px 0; background:var(--paper) }
+.header-controls { display:flex; gap:12px; align-items:end; flex-wrap:wrap }
+.goal-caption { color:#e7d4e4; font-size:12px; margin-bottom:3px }
+.quest .primary { white-space:normal; line-height:1.3 }
+.game-extras { display:block }
+.game-extras > details { max-width:440px }
+.supply-intro {
+    display:flex; justify-content:space-between; align-items:start; gap:18px;
+    margin-bottom:15px;
+}
+.supply-intro p { margin-bottom:0; max-width:650px }
+.cash-readout {
+    display:grid; padding:8px 12px; border-radius:6px; border:1px solid #a3826e; background:#503b4b;
+    color:#ffdf9a; white-space:nowrap; font-size:12px;
+}
+.cash-readout strong { font-size:22px }
+.supply-last {
+    display:flex; gap:6px 18px; flex-wrap:wrap; padding:10px 12px; margin:0 0 14px;
+    background:#354550; border:1px solid #536c75; border-radius:6px; color:#eff6ed;
+}
+.supply-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px }
+.supply-item { display:flex; align-items:center; gap:10px; padding-bottom:10px; border-bottom:1px solid #564862 }
+.supply-item h2 { font-size:20px }
+.supply-status { margin-left:auto; background:#42364e; border-radius:4px; color:#f0d7e8; padding:3px 6px; font-size:11px }
+.supply-status.enabled { background:#355651; color:#d5ffe8 }
+.supply-form { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px }
+.supply-form input[type=number] { width:100%; min-width:0 }
+.supply-total,.supply-actions { grid-column:1/-1; display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:7px }
+.supply-total { min-height:29px; font-size:13px; color:#e9d8e6 }
+.supply-total output { color:#ffdc91; font-weight:bold }
+.supply-actions { justify-content:start }
+.report-link { padding:7px 10px; font-weight:700; color:var(--mint) }
+.report-nav { display:flex; flex-wrap:wrap; gap:5px; margin:0 0 15px }
+.owner-payout { margin-top:15px }
+.settings-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:14px; align-items:start }
+.reset-progress summary { cursor:pointer; font-weight:700; color:#ffc0bb }
+.reset-progress button.danger { background:#7c354b; border-color:#c46c83; color:#fff1f4 }
+.owner-payout,.assortment { scroll-margin-top:155px }
+.cash-readout a { color:var(--mint); font-weight:700 }
+.slot .slot-total { display:flex; justify-content:space-between; gap:4px; margin:0; color:#ffe2af; font-size:12px }
+.slot-total output { font-weight:700 }
+.trade-feedback { color:var(--mint); text-align:left }
+.trade-feedback:empty { display:none }
+.slot-form[aria-busy="true"] { opacity:.75 }
+.game-dialog { position:fixed; inset:0; width:min(calc(100% - 24px),460px); max-height:calc(100% - 24px); margin:auto; padding:19px; background:#322b46; color:#ffe2eb; border:2px solid #b6738c; border-radius:11px; box-shadow:0 15px 50px #161024 }
+.game-dialog::backdrop { background:#151023b8 }
+.game-dialog h2 { font-size:22px }
+.game-dialog form { display:flex; justify-content:end; margin-top:12px }
+.game-dialog form button { min-width:85px }
+#shortage-details { margin-bottom:12px }
+.boosts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; padding:0 12px 12px }
+.boost-card { background:#40334e; border:1px solid #6c5875; border-radius:7px; padding:10px }
+.boost-card h2 { font-size:15px; line-height:1.35 }
+.boost-card h2 strong,.shift-earned strong { color:var(--mint) }
+.boost-level { display:grid; margin:6px 0 10px; font-size:12px }
+.boost-card button { width:100%; white-space:normal; line-height:1.25; padding:6px }
+.boost-card p { margin:5px 0 0 }
+.assortment { margin-top:14px }
+.assortment form { margin-top:9px; align-items:center }
+.assortment form span { color:var(--muted); font-size:13px }
+@media (max-width:520px) { .boosts { grid-template-columns:1fr } }
+.shelf { scroll-margin-top:135px }
+.shelf-location { color:#ddc8de; font-size:13px }
+.shelf-filters { margin:0 0 11px; color:#e4cddd; font-size:13px }
+.shelf-filters summary { cursor:pointer; width:fit-content }
+.shelf-filters form { margin:8px 0 0 }
+.shelf-filters a { color:var(--mint); padding:7px 0 }
+.slot { place-content:stretch; align-content:start; padding:9px; gap:3px }
+.slot h3 { margin:0; color:#fff0d6; font-size:15px }
+.slot-form { display:grid; gap:6px; margin-top:5px }
+.slot-quantity { display:flex; justify-content:space-between; align-items:center; gap:3px }
+.slot-quantity input { width:46px; min-height:30px; padding:2px 3px; text-align:center; font-size:13px }
+.slot-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px }
+.slot-actions button { min-width:0; padding:4px 2px; font-size:12px }
+.slot-actions small { color:#fff2dc; font-size:10px; white-space:nowrap }
+.shortage-alert { margin:0 0 16px; padding:14px; background:#582f49; border:2px solid #b6738c; border-radius:9px; color:#ffe2eb }
+.shortage-alert h2 { color:#ffe5ec; font-size:22px }
+.shortage-alert p { margin:6px 0 10px }
+.shortage-row { display:flex; gap:5px 16px; justify-content:space-between; flex-wrap:wrap; padding:8px 0; border-top:1px solid #9a5d77 }
+.shortage-row a { color:#ffdf9a; font-weight:700 }
+@media (max-width:1100px) { .supply-grid { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media (max-width:1220px) { .slots { grid-template-columns:repeat(3,minmax(0,1fr)) } }
+@media (max-width:720px) { .supply-grid { grid-template-columns:1fr } }
+@media (max-width:580px) { .slots { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media (max-width:450px) {
+    .supply-intro { flex-direction:column }
+    .street-head { left:7px; right:7px; top:8px }
+    .game-chip { padding:3px 5px; font-size:11px }
+    .stage-chip { margin-left:3px; padding-left:4px }
+    .kiosk { left:29%; width:43% }
+    .market { left:18%; width:64% }
+    .branch { width:39% }
+    .branch-0 { left:8% }
+    .branch-1 { left:54% }
+}

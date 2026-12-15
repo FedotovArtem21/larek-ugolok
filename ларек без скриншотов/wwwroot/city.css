@@ -1,0 +1,145 @@
+:root {
+    --paper:#101724; --panel:#1b2639; --line:#334358; --ink:#f4f7ff;
+    --muted:#b3c2d7; --mint:#6fe5c4; --gold:#ffcc72; --deep:#121d2e;
+    --shadow:0 10px 24px #060e1c38;
+}
+body {font:15px/1.48 "Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 38% 0,#223453,transparent 58rem),var(--paper)}
+main {min-width:0;padding:12px clamp(14px,2.4vw,36px) 48px}
+.sidebar {background:#0e1624;border:0;border-right:1px solid #ffffff12}
+.brand {color:var(--ink);font-weight:850}
+.brand span {background:var(--gold);border-radius:12px;box-shadow:none;color:#402919}
+nav a,.side-foot {color:var(--muted);border-color:transparent}
+.side-foot {border-top-color:var(--line)}
+nav a {gap:9px;border-radius:12px}
+nav a:hover,nav a.active {background:#223d44;border-color:#376260;color:var(--mint)}
+.top {align-items:center;padding:12px 8px;gap:12px;background:#131e30e6;backdrop-filter:blur(20px);border-radius:18px;padding-inline:18px;flex-wrap:wrap}
+.header-controls {align-items:center}
+.header-controls .report-link,.restock a,.cash-readout a,.report-link {text-decoration:none}
+a:hover {text-decoration:underline;text-underline-offset:3px}
+nav a:hover,.brand:hover {text-decoration:none}
+h1,h2,.slot h3,.game-extras summary {color:var(--ink);text-shadow:none}
+h1 {font-size:clamp(28px,3vw,42px)}
+h2 {font-size:22px}
+.eyebrow {color:var(--mint);text-transform:uppercase;margin:0 0 4px}
+.cash-readout {background:#ffcf7510;border-color:#ffcf7533;border-radius:14px;color:#ffdc95;padding:6px 15px;line-height:1.28}
+.cash-readout strong {font-variant-numeric:tabular-nums;font-size:23px}
+.card,.arcade-card,.street-box,.game-dialog {border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);background:var(--panel);color:var(--ink)}
+.arcade-card {padding:18px}
+.game-aside {gap:16px}
+.game-grid {grid-template-columns:minmax(0,1fr) minmax(270px,.37fr)}
+.quest-icon {float:right;margin-left:6px;background:#ffca6920;border-radius:10px;color:var(--gold)}
+.quest h2,.restock h2 {min-height:32px;line-height:1.3}
+.level-road {gap:5px;clear:both}
+.level-road li,.supply-status {background:#2b384f;color:var(--muted);border:0;border-radius:9px;padding:7px 4px}
+.level-road li.reached,.supply-status.enabled,.flash {background:#214743;color:#a6f8de}
+.arcade-card p,.goal-caption,.shelf-location,.shelf-filters,.street-report,.supply-total,small,label {color:var(--muted)}
+.goal-label,.shift-label {color:var(--ink);font-weight:600}
+.goal-label strong,#idle-countdown,.slot-total output,.supply-total output {color:var(--gold)}
+.quest p,.restock p {font-size:14px}
+.quest p strong {color:#fff2ce}
+.quest .goal-label {flex-wrap:wrap;gap:4px}
+.goal-label strong {font-size:20px}
+input,select,button {border-radius:11px;border-color:#465973;background:var(--deep);color:var(--ink);min-height:41px;max-width:100%}
+button {white-space:normal;transition:filter .15s,transform .15s}
+button:hover:not(:disabled) {filter:brightness(1.13);transform:translateY(-1px)}
+button:disabled {opacity:.65}
+.primary,.primary:active:not(:disabled) {color:#392911;background:linear-gradient(120deg,#ffda88,#ffb75c);border:0;box-shadow:none}
+.secondary {background:#226159;color:#d0fff2;border-color:#348175}
+.quiet {background:#304059;color:#ebf3ff;border-color:#455a78}
+:focus-visible {outline-color:var(--gold)}
+.street-head {position:static;align-items:center;padding:11px 17px;font-size:13px;color:var(--muted)}
+.game-chip {padding:0;background:none;color:var(--gold);border:none;box-shadow:none}
+.stage-chip {border-color:#53617b;color:var(--ink)}
+.ad-count b {color:#c6b6ff;margin-left:4px}
+.city-view {position:relative;overflow:hidden}
+.panorama {display:block;width:100%;height:auto;overflow:hidden}
+.sale-pop {background:#13253aed;padding:3px 14px;border-radius:30px;text-shadow:none;color:var(--mint)}
+.districts {display:flex;margin:12px 16px 0;gap:8px}
+.districts a {flex:1;justify-content:center;padding:6px;font-size:14px;background:var(--deep)}
+.shift {margin:16px 17px 0}
+.street-report,.idle-report {margin:9px 17px}
+.street-report {font-size:14px}
+.idle-report {color:var(--mint)}
+progress,progress::-webkit-progress-bar {background:#0c1421;border-radius:12px}
+progress {height:8px;border-radius:12px}
+progress::-webkit-progress-value {background:var(--bar,var(--mint));border-radius:12px}
+progress::-moz-progress-bar {background:var(--bar,var(--mint))}
+.quest {--bar:var(--gold)}
+.boosts {padding:8px 15px 15px}
+.boost-card,.slot,.supply-last {background:var(--deep);border:1px solid var(--line);border-radius:15px}
+.boost-card {display:flex;flex-direction:column;padding:13px;--bar:#72e4bd}
+.boostSupply {--bar:#7ccaff}
+.boostAds {--bar:#c6a4ff;background:linear-gradient(155deg,#30294a,var(--deep))}
+.boost-card h2 strong {display:block;font-size:20px;color:var(--bar);margin:3px 0}
+.boost-card small {margin-bottom:auto}
+.boost-level {gap:7px;margin:12px 0}
+.boost-card button {min-height:49px;color:var(--bar);background:color-mix(in srgb,var(--bar) 12%,#111b29);border-color:color-mix(in srgb,var(--bar) 34%,#111b29);font-size:13px}
+.slots {grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px}
+.slot {padding:14px;gap:5px}
+.slot strong {color:var(--mint)}
+.empty-slot {border-color:#a95a66}
+.empty-slot strong {color:#ff9797}
+.slot-icon {font-size:34px}
+.slot h3 {font-size:17px}
+.slot-form {gap:10px}
+.slot-quantity input {background:var(--panel);width:58px}
+.slot-actions button {line-height:1.5;padding-block:7px}
+.supply-item,th,td {border-color:var(--line)}
+th {background:#26364e;color:#dce7f8}
+tbody tr:hover {background:#ffffff08}
+.game-dialog::backdrop {background:#070c19bb;backdrop-filter:blur(5px)}
+.game-dialog h2,.settings-grid section:last-child h2 {color:#ffb6ab}
+.settings-grid section:first-child h2 {color:var(--mint)}
+.settings-grid .panel {padding:24px}
+@media(min-width:951px) and (max-width:1120px){
+    .game-grid {grid-template-columns:minmax(0,1fr) 250px;gap:12px}
+    .boosts {gap:6px;padding-inline:8px}
+    .boost-card {padding:8px}
+    .boost-card h2 {font-size:13px}
+}
+@media(max-width:950px){
+    .game-grid {grid-template-columns:minmax(0,1fr)}
+    .top {position:static}
+    .header-controls {flex:1;justify-content:space-between}
+    .sidebar {padding-inline:7px}
+    .sidebar nav a {gap:5px;padding-inline:5px}
+    .sidebar nav a span {font-size:13px}
+}
+@media(max-width:680px){
+    main {padding:10px}
+    .sidebar {padding:10px 12px}
+    .sidebar nav {justify-content:space-between}
+    .top {padding:14px;margin-bottom:12px}
+    .header-controls {flex-basis:100%;gap:8px}
+    .header-controls .report-link {padding:0}
+    .cash-readout {padding:7px 10px}
+    .location {min-width:0}
+    .location select {padding:4px}
+    .arcade-card {padding:13px}
+    .slots {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    .slot {padding:7px}
+    .slot-quantity {flex-wrap:wrap}
+    .slot-quantity input {width:44px}
+    .shift {margin-inline:10px}
+    .street-report,.idle-report {margin-inline:10px;font-size:12px}
+    .shelf-head {flex-wrap:wrap}
+}
+@media(max-width:570px){
+    .boosts {grid-template-columns:1fr;padding:10px}
+    .boost-card {display:grid;grid-template-columns:1fr 41%;gap:4px 10px;align-items:center}
+    .boost-card h2 strong {font-size:16px}
+    .boost-card form {grid-column:2;grid-row:1/3}
+    .boost-level {grid-column:1/-1;margin:4px 0 0}
+}
+@media(max-width:370px){.slots {grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){
+    .ad:last-child {animation:unfold .55s ease-out}
+}
+@keyframes unfold {from{opacity:0}to{opacity:1}}
+
+/* A success message must not push the controls down after a redirect. */
+.flash[role="status"] {
+    position:fixed; z-index:20; bottom:16px; left:50%; transform:translateX(-50%);
+    margin:0; width:max-content; max-width:calc(100% - 28px); pointer-events:none;
+    padding:12px 18px; border:1px solid #498475; color:#defff2; box-shadow:var(--shadow);
+}

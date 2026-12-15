@@ -1,0 +1,31 @@
+@model Larek.Pages.IndexModel
+@using static Larek.Pages.IndexModel
+@{
+    var game = Model.Game;
+    var products = Model.Products.Where(game.IsOpen).ToArray();
+}
+<section class="card panel">
+    <form method="get" class="filters">
+        <input type="hidden" name="viewName" value="inventory">
+        <input type="hidden" name="shopId" value="@Model.Shop.Id">
+        <label>Товар<input name="query" value="@Model.Query"></label>
+        <label>Категория<select name="category"><option value="">Все категории</option>
+            @foreach (var category in Game.Catalog.Take(game.OpenProducts).Select(product => product.Category).Distinct())
+            {
+                <option selected="@(category == Model.Category)">@category</option>
+            }
+        </select></label>
+        <button class="secondary">Применить</button>
+    </form>
+    <p>Найдено @products.Length позиций. Остаток по фильтру <strong>@products.Sum(product => Model.Shop.Stock[product.Id]) шт.</strong></p>
+    <div class="scroll"><table>
+        <thead><tr><th>Товар</th><th>Категория</th><th>Остаток</th><th>Закупка</th><th>Ручная продажа</th><th>Цена для клиентов</th></tr></thead>
+        <tbody>
+        @foreach (var product in products)
+        {
+            <tr><td>@product.Name</td><td>@product.Category</td><td>@Model.Shop.Stock[product.Id] шт.</td>
+                <td>@Money(product.Cost)</td><td>@Money(product.ManualSalePrice)</td><td>@Money(game.ClientSalePrice(product))</td></tr>
+        }
+        </tbody>
+    </table></div>
+</section>

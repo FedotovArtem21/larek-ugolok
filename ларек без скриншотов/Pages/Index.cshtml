@@ -1,0 +1,186 @@
+@page
+@model Larek.Pages.IndexModel
+@using static Larek.Pages.IndexModel
+@{
+    var game = Model.Game;
+    var shop = Model.Shop;
+    var view = Model.ViewName;
+    var range = Model.Period;
+    string heading = view switch { "journal" => "Отчёт по операциям", "inventory" => "Остатки и цены", "automation" => "Автопоставка", "settings" => "Настройки", "demand" => "Спрос покупателей", _ => "Моя улица" };
+
+
+
+}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@heading · Уголок</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/arcade.css" asp-append-version="true">
+    <link rel="stylesheet" href="/street.css" asp-append-version="true">
+    <link rel="stylesheet" href="/city.css" asp-append-version="true">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+    <a class="brand" asp-page="/Index"><span aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 10V21H20V10M2 9L5 3H19L22 9Q22 13 17 10Q12 14 7 10Q2 13 2 9ZM9 21V15H15V21"/></svg></span> Уголок</a>
+    <nav aria-label="Разделы игры">
+        <a class="@(view == "overview" ? "active" : "")" asp-route-viewName="overview" asp-route-shopId="@shop.Id">⌂ <span>Улица</span></a>
+        <a class="@(view == "automation" ? "active" : "")" asp-route-viewName="automation" asp-route-shopId="@shop.Id">↻ <span>Автопоставка</span></a>
+        <a class="@(view == "settings" ? "active" : "")" asp-route-viewName="settings" asp-route-shopId="@shop.Id">⚙ <span>Настройки</span></a>
+    </nav>
+    <div class="side-foot"><span class="dot"></span> День <span data-idle-day>@game.Day</span> · @game.StageName</div>
+</aside>
+<main id="game-shell" data-view="@view" data-seconds="@Game.SecondsPerDay"
+      data-shortage-incident="@game.ShortageIncident"
+      data-remaining="@RemainingSeconds(game)?.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+      data-status-url="@Url.Page("/Index", "Idle", new { shopId = shop.Id })">
+<header class="top">
+    <div><div class="eyebrow">@(view == "overview" ? game.StageName : "Уголок")</div><h1>@(view == "overview" ? shop.Name : heading)</h1></div>
+    <div class="header-controls">
+    <a class="report-link" asp-route-viewName="journal" asp-route-shopId="@shop.Id">Отчёты</a>
+    <div class="cash-readout"><span>Общая касса</span><strong id="idle-cash">@Money(game.Cash)</strong>
+        <a asp-route-viewName="overview" asp-route-shopId="@shop.Id" asp-fragment="owner-payout">Вывести владельцу</a>
+    </div>
+    <form method="get" class="location">
+        <input type="hidden" name="viewName" value="@view">
+        <label for="shop-id">Торговая точка</label>
+        <select id="shop-id" name="shopId" onchange="this.form.requestSubmit()">
+            @foreach (var location in game.Shops)
+            {
+                <option value="@location.Id" selected="@(location.Id == shop.Id)">@location.Name</option>
+            }
+        </select>
+        <noscript><button>Выбрать</button></noscript>
+    </form>
+    </div>
+</header>
+@if (!Model.ShelfFeedback && !Model.PayoutFeedback && Model.Notice is not null) { <p class="flash" role="status">@Model.Notice</p> }
+<button class="quiet" id="shortage-details" hidden="@(game.ShortageLocks.Count == 0)">Смена закрыта · что нужно пополнить</button>
+<dialog class="game-dialog" id="game-dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Смена закрыта из-за нехватки товаров</h2>
+    <p id="dialog-error" role="alert" hidden="@(Model.Error is null)">@Model.Error</p>
+    <div id="shortage-alert" hidden="@(game.ShortageLocks.Count == 0)">
+    <p>Пополни каждую пустую позицию в отмеченных точках. После этого смену можно открыть вручную.</p>
+    <div id="shortage-list">
+    @foreach (var blockedShop in game.Shops.Where(location => game.ShortageLocks.Contains(location.Id)))
+    {
+        string products = string.Join(", ", game.MissingProducts(blockedShop).Select(p => p.Name));
+        <div class="shortage-row">
+            <span><strong>@blockedShop.Name</strong> · @products</span>
+            <a asp-route-shopId="@blockedShop.Id" asp-fragment="shelf">Пополнить полки →</a>
+        </div>
+    }
+    </div>
+    </div>
+    <form method="dialog"><button class="primary" autofocus>ОК</button></form>
+</dialog>
+<noscript>
+    @if (Model.Error is not null) { <p class="flash error">@Model.Error</p> }
+    @if (game.ShortageLocks.Count > 0) { <p class="flash error">Смена закрыта. Пополни недостающие товары на полках.</p> }
+</noscript>
+@if (view is "journal" or "inventory" or "demand")
+{
+    <nav class="report-nav" aria-label="Разделы отчёта">
+        <a class="@(view == "journal" ? "active" : "")" asp-route-viewName="journal" asp-route-shopId="@shop.Id">Журнал и выплаты</a>
+        <a class="@(view == "inventory" ? "active" : "")" asp-route-viewName="inventory" asp-route-shopId="@shop.Id">Остатки и цены</a>
+        <a class="@(view == "demand" ? "active" : "")" asp-route-viewName="demand" asp-route-shopId="@shop.Id">Настройка спроса</a>
+    </nav>
+}
+@if (view == "overview")
+{
+    <partial name="_GameWorld" model="Model" />
+}
+else if (view == "journal")
+{
+    decimal sales = range.Where(x => x.Type == "Продажа").Sum(x => x.Amount);
+    decimal costs = -range.Where(x => x.Type is "Поставка" or "Расширение" or "Открытие товара" or "Прокачка" or "Открытие автопоставки").Sum(x => x.Amount);
+    decimal payouts = -range.Where(x => x.Type == "Вывод").Sum(x => x.Amount);
+    <section class="stats">
+        <article class="card"><small>Выручка периода</small><strong>@Money(sales)</strong></article>
+        <article class="card"><small>Расходы периода</small><strong>@Money(costs)</strong></article>
+        <article class="card"><small>Выплаты владельцу за период</small><strong>@Money(payouts)</strong></article>
+        <article class="card"><small>Изменение общей кассы от точки</small><strong>@Money(range.Sum(x => x.Amount))</strong></article>
+    </section>
+    <section class="card panel">
+        <p>Результат точки до выплат <strong>@Money(sales - costs)</strong>. Из выручки вычитаются поставки, открытия и улучшения. После выплаты изменение кассы равно @Money(sales - costs - payouts).</p>
+        <form method="get" class="filters">
+            <input type="hidden" name="viewName" value="@view"><input type="hidden" name="shopId" value="@shop.Id">
+            <label>Товар или примечание<input name="query" value="@Model.Query"></label>
+            <label>Тип<select name="type"><option value="">Все операции</option>
+                @foreach (var type in new[] { "Поставка", "Продажа", "Вывод", "Расширение", "Открытие товара", "Прокачка", "Открытие автопоставки", "Пропуск автозаказа" })
+                { <option selected="@(type == Model.Type)">@type</option> }
+            </select></label>
+            <label>С дня<input class="qty" type="number" name="fromDay" min="1" value="@Model.FromDay"></label>
+            <label>По день<input class="qty" type="number" name="toDay" min="1" value="@Model.ToDay"></label>
+            <button class="secondary">Применить</button>
+        </form>
+        <p>По фильтру @Model.FilteredCount записей. Сумма всех найденных операций <strong>@Money(Model.FilteredTotal)</strong>.</p>
+        <div class="scroll"><table>
+            <thead><tr><th>№ / день</th><th>Тип и причина</th><th>Товар</th><th>Остаток до → после</th><th>Сумма</th><th>Касса до → после</th></tr></thead>
+            <tbody>
+            @foreach (var row in Model.Rows)
+            {
+                int delta = row.Type == "Продажа" ? -row.Units : row.Units;
+                string stockChange = row.StockAfter is int stockAfter
+                    ? $"{stockAfter - delta} → {stockAfter}"
+                    : "—";
+                <tr><td>#@row.Id / @row.Day</td><td><strong>@row.Type</strong><small>@row.Detail</small></td>
+                    <td>@ProductName(row.Product) @(row.Units > 0 ? $"× {row.Units}" : "")</td><td>@stockChange</td>
+                    <td class="@(row.Amount > 0 ? "positive" : "")">@Money(row.Amount)</td><td>@Money(row.CashAfter - row.Amount) → @Money(row.CashAfter)</td></tr>
+            }
+            </tbody>
+        </table></div>
+        @if (Model.Rows.Length == 0) { <p>За выбранный период или по этому фильтру операций нет.</p> }
+        <div class="pagination">
+            @if (Model.PageNumber > 1)
+            { <a asp-route-viewName="@view" asp-route-shopId="@shop.Id" asp-route-query="@Model.Query" asp-route-type="@Model.Type" asp-route-fromDay="@Model.FromDay" asp-route-toDay="@Model.ToDay" asp-route-pageNumber="@(Model.PageNumber-1)">← Назад</a> }
+            <span>Страница @Model.PageNumber из @Model.PageCount</span>
+            @if (Model.PageNumber < Model.PageCount)
+            { <a asp-route-viewName="@view" asp-route-shopId="@shop.Id" asp-route-query="@Model.Query" asp-route-type="@Model.Type" asp-route-fromDay="@Model.FromDay" asp-route-toDay="@Model.ToDay" asp-route-pageNumber="@(Model.PageNumber+1)">Дальше →</a> }
+        </div>
+    </section>
+    <partial name="_Payout" model="Model" />
+}
+else if (view == "inventory")
+{
+    <partial name="_InventoryReport" model="Model" />
+}
+else if (view == "automation")
+{
+    <partial name="_Supply" model="Model" />
+}
+else if (view == "settings")
+{
+    <partial name="_Settings" model="Model" />
+}
+else
+{
+    <section class="card panel adaptation">
+        <div class="section-top">
+            <div><h2>История спроса</h2><p>После смены игра уточняет спрос по товарам, которых хватило всем покупателям. Новый коэффициент влияет на посещения следующих смен.</p></div>
+            <form method="post">
+                <input type="hidden" name="viewName" value="@view"><input type="hidden" name="shopId" value="@shop.Id">
+                <button class="quiet" name="action" value="reset">Сбросить спрос до 100%</button>
+            </form>
+        </div>
+        <div class="scroll"><table><thead><tr><th>Игровой день</th><th>Товар</th><th>Запрошено / продано</th><th>Коэффициент спроса</th></tr></thead>
+        <tbody>
+        @foreach (var change in game.Changes.Where(x => x.Shop == shop.Id && x.Day >= game.AdaptationStarted).TakeLast(12).Reverse())
+        {
+            <tr><td>@change.Day</td><td>@ProductName(change.Product)</td><td>@change.Requested / @change.Sold</td><td>@change.Before% → <strong>@change.After%</strong></td></tr>
+        }
+        </tbody></table></div>
+        @if (!game.Changes.Any(x => x.Shop == shop.Id && x.Day >= game.AdaptationStarted))
+        { <p>Изменений после старта или сброса пока нет. Проведи игровой день с товарами в наличии.</p> }
+    </section>
+}
+</main>
+</div>
+<script src="/position.js" asp-append-version="true"></script>
+<script src="/customers.js" asp-append-version="true" defer></script>
+<script src="/idle.js" asp-append-version="true" defer></script>
+</body>
+</html>

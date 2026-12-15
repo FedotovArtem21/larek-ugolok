@@ -1,0 +1,15 @@
+@model Larek.Pages.IndexModel
+@using static Larek.Pages.IndexModel
+<section class="arcade-card panel owner-payout" id="owner-payout">
+    <h2>Вывод денег владельцу</h2>
+    <p>Доступно к выводу <strong id="available-withdrawal">@Money(Model.Game.AvailableWithdrawal)</strong> · выведено за игру <strong id="owner-withdrawn">@Money(Model.Game.OwnerWithdrawn)</strong>.</p>
+    <p>В общей кассе остаётся минимум @Money(Game.OpeningCash) на работу магазина.</p>
+    @if (Model.PayoutFeedback && Model.Notice is not null) { <p class="flash" role="status">@Model.Notice</p> }
+    <form method="post" class="inline">
+        <input type="hidden" name="shopId" value="@Model.Shop.Id">
+        <input type="hidden" name="viewName" value="@Model.ViewName">
+        <label>Сумма, ₽<input name="amount" type="number" min="0.01" step="0.01" required></label>
+        <button class="secondary" id="withdraw-button" name="action" value="withdraw"
+                disabled="@(Model.Game.AvailableWithdrawal == 0)">Вывести деньги</button>
+    </form>
+</section>

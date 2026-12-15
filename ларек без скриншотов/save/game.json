@@ -1,0 +1,94 @@
+{
+  "Cash": 3254,
+  "Day": 1,
+  "Stage": 0,
+  "OpenProducts": 2,
+  "SalesBoost": 1,
+  "SupplyBoost": 0,
+  "AdvertisingLevel": 0,
+  "AutoSupplyAccess": false,
+  "AdaptationStarted": 1,
+  "NextDayAt": "2026-12-15T11:18:06.2623965+00:00",
+  "ShortageLocks": [],
+  "ShortageIncident": "ad0490da-15c0-4e88-9a18-7ce316e1d57e",
+  "Shops": [
+    {
+      "Id": 1,
+      "Name": "\u0423 \u0441\u043A\u0432\u0435\u0440\u0430",
+      "Stock": [
+        8,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Weights": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "Rules": []
+    }
+  ],
+  "Ledger": [
+    {
+      "Id": 1,
+      "Day": 1,
+      "Shop": 1,
+      "Type": "\u041F\u043E\u0441\u0442\u0430\u0432\u043A\u0430",
+      "Product": 0,
+      "Units": 8,
+      "Amount": -720,
+      "CashAfter": 4280,
+      "StockAfter": 8,
+      "Detail": "\u0421\u0442\u0430\u0440\u0442\u043E\u0432\u0430\u044F \u043F\u043E\u0441\u0442\u0430\u0432\u043A\u0430"
+    },
+    {
+      "Id": 2,
+      "Day": 1,
+      "Shop": 1,
+      "Type": "\u041F\u043E\u0441\u0442\u0430\u0432\u043A\u0430",
+      "Product": 1,
+      "Units": 8,
+      "Amount": -576,
+      "CashAfter": 3704,
+      "StockAfter": 8,
+      "Detail": "\u0421\u0442\u0430\u0440\u0442\u043E\u0432\u0430\u044F \u043F\u043E\u0441\u0442\u0430\u0432\u043A\u0430"
+    },
+    {
+      "Id": 3,
+      "Day": 1,
+      "Shop": 1,
+      "Type": "\u041F\u0440\u043E\u043A\u0430\u0447\u043A\u0430",
+      "Product": null,
+      "Units": 0,
+      "Amount": -450,
+      "CashAfter": 3254,
+      "StockAfter": null,
+      "Detail": "\u0414\u043E\u0445\u043E\u0434 \u043E\u0442 \u043A\u043B\u0438\u0435\u043D\u0442\u043E\u0432 \u00B7 \u0443\u0440\u043E\u0432\u0435\u043D\u044C 1"
+    }
+  ],
+  "Changes": [],
+  "Days": [],
+  "StageName": "\u041B\u0430\u0440\u0451\u043A",
+  "Revenue": 0,
+  "RequiredProducts": 4,
+  "UpgradeCost": 14000,
+  "NewShopStockReserve": 0,
+  "ExpansionCashRequired": 14000,
+  "ExpansionCashShortfall": 10746,
+  "CanUpgrade": false,
+  "SalesBoostPrice": 700,
+  "SupplyBoostPrice": 350,
+  "AdvertisingPrice": 550,
+  "AutoSupplyUnlocked": false,
+  "AdvertisingBuyers": 0,
+  "LastShiftRevenue": 0,
+  "OwnerWithdrawn": 0,
+  "AvailableWithdrawal": 0,
+  "NextAdvertisingBonus": 1
+}

@@ -1,0 +1,63 @@
+@model Larek.Pages.IndexModel
+@using static Larek.Pages.IndexModel
+@{
+    var shop = Model.Shop;
+    var game = Model.Game;
+    var openProducts = Model.Products.Where(game.IsOpen).ToArray();
+    bool filtered = !string.IsNullOrEmpty(Model.Query) || !string.IsNullOrEmpty(Model.Category);
+}
+<section class="arcade-card shelf" id="shelf">
+    <div class="shelf-head">
+        <h2>На полках</h2>
+        <span class="shelf-location">@shop.Name</span>
+    </div>
+    <p class="shelf-location">Ручная продажа возвращает 40% закупочной цены. Покупатели платят розничную цену во время смены.</p>
+    @if (Model.ShelfFeedback && Model.Notice is not null) { <p class="flash" role="status">@Model.Notice</p> }
+    <details class="shelf-filters" open="@filtered">
+        <summary>Найти товар</summary>
+        <form method="get" action="/#shelf" class="filters">
+            <input type="hidden" name="shopId" value="@shop.Id">
+            <label>Название<input name="query" value="@Model.Query" placeholder="Например, кофе"></label>
+            <label>Категория<select name="category"><option value="">Все категории</option>
+                @foreach (var category in Game.Catalog.Take(game.OpenProducts).Select(product => product.Category).Distinct())
+                { <option selected="@(category == Model.Category)">@category</option> }
+            </select></label>
+            <button class="secondary">Найти</button>
+            @if (filtered) { <a asp-route-shopId="@shop.Id" asp-fragment="shelf">Сбросить</a> }
+        </form>
+    </details>
+    <div class="slots">
+        @foreach (var product in openProducts)
+        {
+            int stock = shop.Stock[product.Id];
+            <article class="slot @(stock == 0 ? "empty-slot" : "")">
+                <span class="slot-icon" aria-hidden="true">@product.Icon</span>
+                <h3>@product.Name</h3>
+                <strong data-idle-stock="@product.Id">@stock шт.</strong>
+                <small>Цена для клиентов · @Money(game.ClientSalePrice(product))</small>
+                <form method="post" class="slot-form" data-unit-cost="@product.Cost">
+                    <input type="hidden" name="shopId" value="@shop.Id">
+                    <input type="hidden" name="productId" value="@product.Id">
+                    <input type="hidden" name="query" value="@Model.Query">
+                    <input type="hidden" name="category" value="@Model.Category">
+                    <label class="slot-quantity">Количество
+                        <input type="number" name="quantity" min="1" max="10000" value="1" required
+                               aria-label="Количество · @product.Name">
+                    </label>
+                    <p class="slot-total">К оплате <output>@Money(product.Cost)</output></p>
+                    <div class="slot-actions">
+                        <button class="secondary" name="action" value="buy" aria-label="Купить «@product.Name»">
+                            Купить <small>@Money(product.Cost)/шт.</small>
+                        </button>
+                        <button class="quiet" name="action" value="sell" aria-label="Продать «@product.Name»"
+                                disabled="@(stock == 0)">
+                            Продать <small>@Money(product.ManualSalePrice)/шт.</small>
+                        </button>
+                    </div>
+                    <small class="trade-feedback" role="status"></small>
+                </form>
+            </article>
+        }
+    </div>
+    @if (openProducts.Length == 0) { <p>Товары по фильтру не найдены.</p> }
+</section>
