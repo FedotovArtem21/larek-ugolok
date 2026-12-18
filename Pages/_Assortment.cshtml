@@ -1,0 +1,24 @@
+@model Larek.Pages.IndexModel
+@using static Larek.Pages.IndexModel
+@{
+    var game = Model.Game;
+}
+@if (game.OpenProducts < Game.Catalog.Length)
+{
+    <section class="arcade-card assortment" id="assortment">
+        <h2>Расширение ассортимента</h2>
+        @if (game.MayUnlock(Game.Catalog[game.OpenProducts]))
+        {
+            var product = Game.Catalog[game.OpenProducts];
+            <form method="post" class="inline">
+                <input type="hidden" name="shopId" value="@Model.Shop.Id">
+                <input type="hidden" name="productId" value="@product.Id">
+                <button class="primary" name="action" value="unlock" data-minimum-cash="@game.UnlockPrice(product)"
+                        disabled="@(game.Cash < game.UnlockPrice(product))">Открыть «@product.Name» · @Money(game.UnlockPrice(product))</button>
+                <span>Включены 4 шт.</span>
+            </form>
+        }
+        else
+        { <p>Следующие товары откроются для покупки после постройки магазина.</p> }
+    </section>
+}

@@ -1,0 +1,9 @@
+@model Larek.Pages.IndexModel
+@using static Larek.Pages.IndexModel
+<p>Один платёж открывает настройки автопоставки для всей сети.</p>
+<form method="post">
+    <input type="hidden" name="shopId" value="@Model.Shop.Id">
+    <input type="hidden" name="viewName" value="@Model.ViewName">
+    <button class="primary" name="action" value="unlockAutoSupply" data-minimum-cash="@Game.AutoSupplyUnlockPrice"
+            disabled="@(Model.Game.Cash < Game.AutoSupplyUnlockPrice)">Открыть автопоставку · @Money(Game.AutoSupplyUnlockPrice)</button>
+</form>

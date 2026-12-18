@@ -1,0 +1,87 @@
+:root {
+    color-scheme: dark;
+    --ink:#f7ecd9; --muted:#c0af9a; --green:#264d49; --dark:#1d1930;
+    --paper:#211d33; --line:#55506a; --gold:#ffd375; --panel:#322b46;
+    --deep:#211b37; --mint:#95e4bf;
+}
+body { font-family:"Trebuchet MS","Segoe UI",sans-serif }
+.layout { grid-template-columns:176px minmax(0,1fr) }
+.sidebar { background:#19162a; padding-inline:13px; border-right:2px solid #362e50 }
+.brand { color:#ffe3a2; font-size:26px; padding-left:3px; gap:9px }
+.brand span { width:32px; height:32px; border-radius:5px; background:#ffd375; color:#3e2e4a; box-shadow:0 3px #a36a50 }
+nav { margin-top:32px }
+nav a { color:#dfd3e6; border:1px solid transparent; padding-left:9px }
+nav a:hover,nav a.active { background:#493a60; border-color:#6e5887; color:#fff9d8 }
+.side-foot { border-color:#463b56; color:#d5c4dd }
+main { max-width:1420px; padding:24px clamp(15px,3vw,42px) 36px }
+.top { margin-bottom:18px }
+h1,h2 { letter-spacing:-.02em }
+h1 { font-size:clamp(34px,4.2vw,58px); color:#ffe9b8; text-shadow:0 3px #754b62 }
+h2 { font-size:clamp(20px,2.1vw,27px); color:#ffe9b8 }
+.card,.arcade-card { background:var(--panel); border:2px solid #504462; border-radius:10px; box-shadow:0 4px #181527 }
+input,select,button { background:#2b243d; border:1px solid #736082; color:#fff0d6; border-radius:6px; min-height:38px }
+label,small { color:#d2bfd9 }
+.secondary { background:#397369; border-color:#578d78; color:#fffaf0 }
+.quiet { background:#4a3b61; color:#f9e3ff; border-color:#72578a }
+.primary { background:#ffd375; border:1px solid #ffe4a0; box-shadow:0 3px #a56a4c; color:#32233d }
+.primary:active:not(:disabled) { transform:translateY(2px); box-shadow:0 1px #a56a4c }
+button:disabled { opacity:.58 }
+.flash { background:#344f46; color:#e4ffeb }
+.flash.error { background:#602f47; color:#ffe0dc }
+.positive { color:var(--mint) }
+th { background:#40334e; color:#f0d9eb }
+td,th { border-color:#514561 }
+.pagination a,.shelf-head a,.restock a { color:var(--mint); font-weight:700 }
+.game-grid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(238px,.39fr); gap:17px }
+.street-box { position:relative; border:3px solid #594d6e; border-radius:12px; box-shadow:0 5px #181527; overflow:hidden; background:#322b46; align-self:start }
+.street-head { position:absolute; z-index:9; top:12px; left:12px; right:12px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:7px; pointer-events:none }
+.game-chip { background:#33283eea; color:#ffeabb; padding:5px 10px; border:2px solid #9a7892; box-shadow:0 3px #241e38; border-radius:6px; font-size:13px; font-weight:700 }
+.sale-pop { position:absolute; z-index:5; left:57%; top:56%; color:#ffe5a3; text-shadow:0 2px #503450,2px 0 #503450; font-size:25px; font-weight:900; opacity:0 }
+.just-sold .sale-pop { animation:sale 1.35s ease-out }
+@keyframes sale { 0% { opacity:0 } 20%,60% { opacity:1 } 100% { transform:translateY(-45px); opacity:0 } }
+.shift { display:flex; gap:15px; align-items:center; justify-content:space-between; margin:13px 15px 0 }
+.shift-status { flex:1 }
+.shift-label,.goal-label { display:flex; gap:9px; justify-content:space-between; align-items:baseline; margin:0 0 6px; color:#f5e1e6 }
+progress { appearance:none; border:none; height:10px; background:#21192e; border-radius:3px; overflow:hidden }
+progress::-webkit-progress-bar { background:#21192e }
+progress::-webkit-progress-value { background:repeating-linear-gradient(135deg,#82d5ab 0 6px,#a5e5bb 6px 12px) }
+progress::-moz-progress-bar { background:#a5e5bb }
+.street-report,.idle-report { margin:9px 15px 12px; color:#e4cddd; font-size:13px }
+.idle-report { border-left:3px solid var(--mint); padding-left:9px; color:#b8f2d5 }
+.game-aside { display:grid; gap:13px; align-content:start }
+.arcade-card { padding:14px }
+.arcade-card p { color:#dcc9db }
+.quest-icon { display:grid; place-items:center; width:30px; height:30px; margin-bottom:8px; font-size:20px; border-radius:6px; background:#6b506d; color:#ffde98 }
+.level-road { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; list-style:none; margin:12px 0 13px; padding:0; font-size:12px; text-align:center }
+.level-road li { background:#493952; border:1px solid #675470; color:#e9cfde; border-radius:4px; padding:4px }
+.level-road li.reached { background:#42625b; color:#e4ffe5; border-color:#6e9a80 }
+.quest .primary { width:100% }
+.restock a { display:inline-block; margin-top:7px }
+.shelf { margin-top:17px }
+.shelf-head { display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:10px }
+.slots { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px }
+.slot { display:grid; text-align:center; gap:2px; place-content:center; min-height:91px; background:#423450; border:1px solid #685475; border-radius:5px; font-size:13px; color:#fbe2e4 }
+.slot strong { color:#9fe2b7 }.slot-icon { font-size:25px }.empty-slot strong { color:#ffaba9 }
+.game-extras { display:grid; grid-template-columns:1fr 1fr; gap:13px; margin-top:13px }
+.game-extras summary { cursor:pointer; font-weight:700; color:#f3dbe6 }
+@media (max-width:950px) {
+    .layout { grid-template-columns:150px minmax(0,1fr) }
+    .game-grid { grid-template-columns:1fr }
+    .game-aside { grid-template-columns:1.15fr 1fr }
+}
+@media (max-width:680px) {
+    .layout { display:block }
+    .sidebar { border-right:0; border-bottom:2px solid #362e50 }
+    .brand { font-size:21px }
+    nav { margin-top:8px }
+    nav a { padding:4px 6px }
+    main { padding:17px 11px 26px }
+    .game-aside,.game-extras { grid-template-columns:1fr }
+    .slots { grid-template-columns:repeat(3,minmax(0,1fr)) }
+    .shift { gap:8px; margin-inline:9px }
+    .shift-label { font-size:12px }
+    .shift button { min-height:35px; padding-inline:7px }
+}
+@media (prefers-reduced-motion: reduce) {
+    .running .person,.just-sold .sale-pop { animation:none }
+}

@@ -1,0 +1,122 @@
+@model Larek.Pages.IndexModel
+@{
+    int level = Model.Game.AdvertisingLevel;
+    var ads = Campaign.For(Model.Game.Stage, Model.Shop.Id);
+    bool rail = Model.Shop.Id == 2;
+    bool kiosk = Model.Game.Stage == 0;
+    string ink = rail ? "#302660" : kiosk ? "#205053" : "#8a3445";
+    string pop = rail ? "#ffae49" : kiosk ? "#ff7752" : "#fa87a0";
+    string paper = rail ? "#e4efff" : kiosk ? "#fff0bc" : "#fff3da";
+}
+<g text-anchor="middle" font-weight="900" font-size="16" stroke-linejoin="round" fill="@ink">
+@if(level>=1)
+{
+    <g class="ad" transform="translate(@(kiosk?231:170) 411) rotate(-5)">
+        <title>@ads[0].Name</title>
+        <path d="M-44 0L-34 -96H34L47 0" fill="none" stroke="#804744" stroke-width="9"/>
+        <rect x="-47" y="-99" width="94" height="87" rx="@(rail?3:12)" fill="@ink" stroke="@paper" stroke-width="5"/>
+        @if(kiosk){ <use href="#cup" transform="translate(0 -61) scale(.8)"/> }
+        else if(rail){ <path d="M-29 -78H29L21 -65L29 -52H-29L-21 -65Z" fill="@pop"/> }
+        else { <path d="M-31 -53Q-32 -98 0 -81Q32 -98 31 -53Z" fill="#ffb452" stroke="@paper" stroke-width="3"/> }
+        <g fill="@paper"><text y="-25">@ads[0].Copy</text></g>
+    </g>
+}
+@if(level>=2)
+{
+    <g class="ad" transform="translate(829 268)">
+        <title>@ads[1].Name</title>
+        <path d="M0 0V120M-27 120H27" stroke="@ink" stroke-width="10"/>
+        <circle r="49" fill="@ink" stroke="@paper" stroke-width="6"/>
+        @if(kiosk){ <use href="#cup" transform="scale(1.38)"/> }
+        else if(rail){ <circle r="34" fill="@paper"/><path d="M0 -26V0L21 8" stroke="@ink" stroke-width="7" fill="none"/> }
+        else { <circle r="35" fill="#ffc47b"/><path d="M-17 -12h8M8 18h8M-16 9h6M10 -15h9M-1 -1h7" stroke="@ink" stroke-width="8"/> }
+        <rect x="-56" y="40" width="112" height="28" rx="11" fill="@paper"/><g><text y="60">@ads[1].Copy</text></g>
+    </g>
+}
+@if(level>=3)
+{
+    <g class="ad" transform="translate(40 211)">
+        <title>@ads[2].Name</title>
+        <path d="M0 0V192M-21 192H21" stroke="@ink" stroke-width="8"/>
+        <path d="@(rail ? "M0 0H54V134L27 113L0 134Z" : kiosk ? "M0 0Q70 5 49 146H0Z" : "M0 0H54V118L27 145L0 118Z")" fill="@pop"/>
+        <g transform="translate(21 65) rotate(90)" font-size="20"><text>@ads[2].Copy</text></g>
+    </g>
+}
+@if(level>=4)
+{
+    <g class="ad" transform="translate(318 @(kiosk?110:74))">
+        <title>@ads[3].Name</title>
+        <path d="M-42 0V@(kiosk?37:72)M42 0V@(kiosk?37:72)" stroke="@ink" stroke-width="6"/>
+        <rect x="-78" y="-23" width="156" height="46" rx="@(rail?4:23)" fill="@ink" stroke="@pop" stroke-width="5"/>
+        <g fill="@paper"><text y="6">@ads[3].Copy</text></g>
+        @if(kiosk){ <path d="M-22 -26A22 22 0 0 1 22 -26" fill="#ffb947"/> }
+    </g>
+}
+@if(level>=5)
+{
+    <g class="ad" transform="translate(500 @(kiosk?371:289)) rotate(@(rail?0:-6))">
+        <title>@ads[4].Name</title>
+        <rect x="-43" y="-16" width="86" height="32" rx="@(rail?2:14)" fill="@pop" stroke="@paper" stroke-width="4"/>
+        <g><text y="6">@ads[4].Copy</text></g>
+    </g>
+}
+@if(level>=6)
+{
+    <g class="ad" transform="translate(941 367)">
+        <title>@ads[5].Name</title>
+        <path d="M0 0V60M-24 60H24" stroke="@ink" stroke-width="10"/>
+        @if(!rail && !kiosk){ <rect x="-41" y="-38" width="82" height="109" rx="19" fill="@paper" stroke="@ink" stroke-width="6"/><path d="M-39 25H39M-39 40H39" stroke="@pop" stroke-width="9"/> }
+        else { <path d="M-59 0L-23 -37V-23H49V23H-23V37Z" fill="@(rail?paper:pop)" stroke="@ink" stroke-width="5"/> }
+        <g><text x="5" y="6">@ads[5].Copy</text></g>
+    </g>
+}
+@if(level>=7)
+{
+    <g class="ad" transform="translate(918 110)">
+        <title>@ads[6].Name</title>
+        <path d="M0 42Q-28 85 10 126T21 198" stroke="@paper" stroke-width="4" fill="none"/>
+        <path d="M0 53C-34 46 -86 -49 0 -56C86 -49 34 46 0 53" fill="@pop"/>
+        @if(rail){
+            <circle r="37" fill="@paper"/>
+            <ellipse rx="17" ry="37" stroke="@ink" stroke-width="3" fill="none"/>
+            <path d="M-30 -21H30M-30 21H30" stroke="@ink" stroke-width="3"/>
+        }
+        else if(kiosk){ <ellipse rx="23" ry="48" fill="@paper"/> }
+        else {
+            <path d="M-17 -49Q-51 0 0 50Q-14 3 -5 -51M17 -49Q51 0 0 50Q14 3 5 -51" fill="@paper"/>
+        }<rect x="-43" y="-18" width="86" height="33" rx="12"/>
+        <g fill="@paper" font-size="21"><text y="6">@ads[6].Copy</text></g>
+    </g>
+}
+@if(level>=8)
+{
+    <g class="ad" transform="translate(146 150)">
+        <title>@ads[7].Name</title>
+        <path d="M0 0V171" stroke="@ink" stroke-width="10"/>
+        <rect x="-82" y="-51" width="164" height="102" rx="10" fill="@paper" stroke="@ink" stroke-width="6"/>
+        @if(kiosk){ <rect x="-70" y="-40" width="140" height="56" rx="6"/><use href="#cup" y="-6"/> }
+        else if(rail){ <path d="M-63 7V-32H17Q48 -32 66 7Z" fill="@pop"/><path d="M-53 -15H34" stroke="@ink" stroke-width="12" stroke-dasharray="17 6"/> }
+        else { <rect x="-51" y="-35" width="102" height="47" rx="23" fill="#ec8b49"/><path d="M-20 -33l-12 20M5 -33L-7 -13M30 -33L18 -13" stroke="@paper" stroke-width="6"/> }
+        <g font-size="18"><text y="39">@ads[7].Copy</text></g>
+    </g>
+}
+@if(level>=9)
+{
+    <g class="ad" transform="translate(@(kiosk?723:741) @(kiosk?107:61))">
+        <title>@ads[8].Name</title>
+        <path d="M-47 -20V95" stroke="@ink" stroke-width="6"/>
+        <path d="@(rail ? "M-46 -20H48L72 7L48 34H-46Z" : kiosk ? "M-46 -16Q-15 -28 65 -15L48 7L65 32Q-9 20 -46 32Z" : "M-46 -17H57V30L5 49L-46 30Z")" fill="@ink" stroke="@pop" stroke-width="4"/>
+        <g fill="@paper"><text x="3" y="13">@ads[8].Copy</text></g>
+    </g>
+}
+@if(level>=10)
+{
+    <g class="ad" transform="translate(531 30)">
+        <title>@ads[9].Name</title>
+        @if(kiosk){ <path d="M-102 -3L-140 -24V21L-102 5"/><rect x="-29" y="15" width="58" height="18" rx="7"/><ellipse rx="116" ry="27" fill="@paper" stroke="@pop" stroke-width="4"/> }
+        else if(rail){ <path d="M-118 20Q0 -62 118 20" fill="@ink"/><rect x="-118" y="-23" width="236" height="44" rx="17" stroke="#ffda87" stroke-dasharray="5 6" stroke-width="5"/> }
+        else { <path d="M-105 -19H69V19H-105L-91 0Z" fill="@paper"/><path d="M69 0H119M94 -18L112 16" stroke="@ink" stroke-width="9"/><path d="M75 -10H123L140 3H78Z" fill="@pop"/> }
+        <g fill="@(rail?paper:ink)"><text x="@(!rail&&!kiosk?-12:0)" y="6">@ads[9].Copy</text></g>
+    </g>
+}
+</g>

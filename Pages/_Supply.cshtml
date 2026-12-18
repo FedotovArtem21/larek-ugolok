@@ -1,0 +1,59 @@
+@model Larek.Pages.IndexModel
+@using static Larek.Pages.IndexModel
+@using System.Globalization
+@{
+    var game = Model.Game;
+    var shop = Model.Shop;
+    var lastOrder = game.Ledger.LastOrDefault(x => x.Shop == shop.Id
+        && (x.Type == "Пропуск автозаказа" || x.Type == "Поставка" && x.Detail.StartsWith("Автозаказ")));
+}
+@if (!game.AutoSupplyUnlocked)
+{
+    <section class="arcade-card supply-intro">
+        <div><h2>Автопоставка закрыта</h2><partial name="_SupplyAccess" model="Model" /></div>
+    </section>
+    return;
+}
+<section class="arcade-card supply-intro">
+    <div>
+        <h2>Поставки для точки «@shop.Name»</h2>
+        <p>Перед каждой сменой игра проверяет остатки. При остатке на уровне порога или ниже игра закупает партию из общей кассы. Если товар закончится, смена закроется во всех точках. Пустую полку нужно пополнить вручную. При нехватке денег заказ пропускается.</p>
+    </div>
+</section>
+@if (lastOrder is not null)
+{
+    <p class="supply-last">
+        <strong>Последний автозаказ · смена @lastOrder.Day</strong>
+        @if (lastOrder.Amount < 0)
+        { <span>@ProductName(lastOrder.Product) × @lastOrder.Units · из кассы @Money(lastOrder.Amount) · касса после @Money(lastOrder.CashAfter)</span> }
+        else { <span>@ProductName(lastOrder.Product) · пропущен. @lastOrder.Detail</span> }
+    </p>
+}
+<div class="supply-grid">
+    @foreach (var product in Game.Catalog.Take(game.OpenProducts))
+    {
+        var rule = shop.Rules.Find(x => x.Product == product.Id);
+        int quantity = rule?.Quantity ?? 8;
+        int threshold = rule?.Threshold ?? Game.StarterThreshold;
+        <article class="arcade-card supply-card">
+            <div class="supply-item">
+                <span class="slot-icon" aria-hidden="true">@product.Icon</span>
+                <div><h2>@product.Name</h2><small>На полке @shop.Stock[product.Id] шт.</small></div>
+                <span class="supply-status @(rule is null ? "" : "enabled")">@(rule is null ? "Выключено" : "Включено")</span>
+            </div>
+            <form method="post" class="supply-form" data-unit-cost="@game.AutoSupplyPrice(product).ToString(CultureInfo.InvariantCulture)">
+                <input type="hidden" name="viewName" value="automation"><input type="hidden" name="shopId" value="@shop.Id">
+                <input type="hidden" name="action" value="rule"><input type="hidden" name="productId" value="@product.Id">
+                <label>Заказать при остатке до<input type="number" name="threshold" min="0" max="1000" value="@threshold" required></label>
+                <label>Штук в заказе<input type="number" name="quantity" min="1" max="1000" value="@quantity" required></label>
+                <div class="supply-total"><span>Списание за партию</span><output>@Money(game.AutoSupplyPrice(product) * quantity)</output></div>
+                <div class="supply-actions">
+                    <button class="secondary" name="enabled" value="true">@(rule is null ? "Включить" : "Сохранить")</button>
+                    @if (rule is not null)
+                    { <button class="quiet" name="enabled" value="false" formnovalidate>Выключить</button> }
+                </div>
+            </form>
+        </article>
+    }
+</div>
+<script src="/supply.js" asp-append-version="true" defer></script>

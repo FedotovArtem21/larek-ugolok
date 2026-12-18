@@ -1,0 +1,24 @@
+@model Larek.Pages.IndexModel
+<div class="settings-grid">
+    <section class="arcade-card panel">
+        <h2>Сохранение</h2>
+        <p>Прогресс сохраняется автоматически. Кнопка позволяет сохранить его сразу.</p>
+        <form method="post">
+            <input type="hidden" name="shopId" value="@Model.Shop.Id">
+            <input type="hidden" name="viewName" value="settings">
+            <button class="primary" name="action" value="saveGame">Сохранить игру</button>
+        </form>
+    </section>
+    <section class="arcade-card panel">
+        <h2>Новая игра</h2>
+        <p>Начни заново со стартовым ларьком.</p>
+        <details class="reset-progress">
+            <summary>Сбросить прогресс</summary>
+            <p>Деньги, товары, улучшения и история текущей игры будут заменены стартовым сохранением.</p>
+            <form method="post">
+                <input type="hidden" name="viewName" value="settings">
+                <button class="danger" name="action" value="resetProgress">Да, сбросить прогресс</button>
+            </form>
+        </details>
+    </section>
+</div>
